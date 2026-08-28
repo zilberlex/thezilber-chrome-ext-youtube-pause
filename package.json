@@ -1,0 +1,9 @@
+{
+  "name": "youtube-delayed-pause",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.27.0",
+  "scripts": {
+    "check": "node --check service-worker.js && node --check overlay.js && node --check options.js"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Delayed Pause",
+  "version": "1.0.0",
+  "description": "Pauses the current YouTube video after a chosen delay.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "Pause YouTube later"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+P"
+      }
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

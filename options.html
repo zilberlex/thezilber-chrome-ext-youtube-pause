@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Delayed Pause Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <h1>Overlay styles</h1>
+      <p>Edit the complete stylesheet used for the in-page timer. Colors use <code>--cl-*</code> variables and elements use <code>yt-pause-*</code> classes. Restore loads the shipped stylesheet but does not save it.</p>
+      <form id="styles-form">
+        <label for="styles">CSS</label>
+        <textarea id="styles" spellcheck="false" aria-describedby="status"></textarea>
+        <div class="actions">
+          <button type="button" id="restore">Restore default</button>
+          <button type="button" id="discard">Discard changes</button>
+          <button type="submit">Save styles</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

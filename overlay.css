@@ -1,0 +1,148 @@
+#yt-pause-root {
+  --cl-background: #171717;
+  --cl-surface: #252525;
+  --cl-border: #484848;
+  --cl-text: #f5f5f5;
+  --cl-muted-text: #b8b8b8;
+  --cl-accent: #e33b32;
+  --cl-accent-hover: #f14b42;
+  --cl-focus: #8ab4f8;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  color: var(--cl-text);
+  font-family: system-ui, sans-serif;
+  pointer-events: none;
+}
+
+#yt-pause-root *,
+#yt-pause-root *::before,
+#yt-pause-root *::after {
+  box-sizing: border-box;
+}
+
+#yt-pause-root .yt-pause-badge[hidden] {
+  display: none;
+}
+
+#yt-pause-root .yt-pause-dialog {
+  width: min(100%, 340px);
+  margin: auto;
+  padding: 20px;
+  border: 1px solid var(--cl-border);
+  border-radius: 12px;
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 45%);
+  pointer-events: auto;
+}
+
+#yt-pause-root .yt-pause-dialog::backdrop {
+  background: rgb(0 0 0 / 56%);
+}
+
+#yt-pause-root .yt-pause-title,
+#yt-pause-root .yt-pause-status {
+  margin: 0;
+}
+
+#yt-pause-root .yt-pause-title {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+#yt-pause-root .yt-pause-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+#yt-pause-root .yt-pause-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#yt-pause-root .yt-pause-label {
+  display: grid;
+  gap: 6px;
+  color: var(--cl-muted-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#yt-pause-root .yt-pause-input,
+#yt-pause-root .yt-pause-dialog button {
+  margin: 0;
+  border: 0;
+  font: inherit;
+}
+
+#yt-pause-root .yt-pause-input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--cl-border);
+  border-radius: 7px;
+  outline: none;
+  background: var(--cl-background);
+  color: var(--cl-text);
+}
+
+#yt-pause-root .yt-pause-dialog button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+#yt-pause-root .yt-pause-input:focus-visible,
+#yt-pause-root .yt-pause-dialog button:focus-visible {
+  outline: 2px solid var(--cl-focus);
+  outline-offset: 2px;
+}
+
+#yt-pause-root .yt-pause-status {
+  min-height: 18px;
+  color: var(--cl-muted-text);
+  font-size: 13px;
+}
+
+#yt-pause-root .yt-pause-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+#yt-pause-root .yt-pause-cancel {
+  background: transparent;
+  color: var(--cl-text);
+}
+
+#yt-pause-root .yt-pause-cancel:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+#yt-pause-root .yt-pause-start {
+  background: var(--cl-accent);
+  color: #fff;
+  font-weight: 650;
+}
+
+#yt-pause-root .yt-pause-start:hover {
+  background: var(--cl-accent-hover);
+}
+
+#yt-pause-root .yt-pause-badge {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  padding: 8px;
+  border-radius: 7px;
+  background: rgb(0 0 0 / 84%);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.2;
+  pointer-events: none;
+}
