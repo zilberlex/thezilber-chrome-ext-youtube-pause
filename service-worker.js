@@ -1,4 +1,5 @@
 const DEFAULT_DELAY = { minutes: 5, seconds: 0 };
+const THEME_VERSION = 6;
 
 chrome.action.onClicked.addListener(openTimerForActiveTab);
 
@@ -10,8 +11,16 @@ async function openTimerForActiveTab() {
   }
 
   try {
-    const { lastDelay, overlayCss } = await chrome.storage.local.get(['lastDelay', 'overlayCss']);
-    const css = overlayCss || await loadDefaultCss();
+    const { lastDelay, overlayTheme, overlayThemeVersion } = await chrome.storage.local.get(['lastDelay', 'overlayTheme', 'overlayThemeVersion']);
+    const [baseCss, defaultTheme] = await Promise.all([
+      loadCss('overlay-base.css'),
+      loadCss('overlay.css')
+    ]);
+    const theme = overlayThemeVersion === THEME_VERSION && overlayTheme ? overlayTheme : defaultTheme;
+    if (overlayThemeVersion !== THEME_VERSION) {
+      await chrome.storage.local.set({ overlayTheme: defaultTheme, overlayThemeVersion: THEME_VERSION });
+    }
+    const css = `${baseCss}\n${theme}`;
 
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
@@ -47,7 +56,7 @@ function isYouTubeUrl(url) {
   }
 }
 
-async function loadDefaultCss() {
-  const response = await fetch(chrome.runtime.getURL('overlay.css'));
+async function loadCss(filename) {
+  const response = await fetch(chrome.runtime.getURL(filename));
   return response.text();
 }

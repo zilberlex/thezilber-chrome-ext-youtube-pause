@@ -1,0 +1,93 @@
+.yt-pause-dialog,
+.yt-pause-dialog *,
+.yt-pause-dialog *::before,
+.yt-pause-dialog *::after,
+.yt-pause-badge,
+.yt-pause-badge::before,
+.yt-pause-badge::after {
+  box-sizing: border-box;
+}
+
+.yt-pause-badge[hidden] {
+  display: none;
+}
+
+.yt-pause-dialog {
+  width: min(100%, 340px);
+  margin: auto;
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+  pointer-events: auto;
+}
+
+.yt-pause-title,
+.yt-pause-status {
+  margin: 0;
+}
+
+.yt-pause-title {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.yt-pause-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.yt-pause-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.yt-pause-label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.yt-pause-input,
+.yt-pause-dialog button {
+  margin: 0;
+  font: inherit;
+}
+
+.yt-pause-input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  outline: none;
+}
+
+.yt-pause-dialog button {
+  min-height: 36px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.yt-pause-status {
+  min-height: 18px;
+  font-size: 13px;
+}
+
+.yt-pause-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.yt-pause-badge {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 2147483647;
+  padding: 8px;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  pointer-events: none;
+}
