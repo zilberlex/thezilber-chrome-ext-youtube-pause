@@ -1,1 +1,12 @@
 node_modules/
+
+# Package artifacts and logs
+*.crx
+*.zip
+pnpm-debug.log*
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
