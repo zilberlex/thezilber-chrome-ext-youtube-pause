@@ -1,4 +1,6 @@
 (() => {
+  const BADGE_EXIT_DURATION = 1000;
+
   if (globalThis.__youtubeDelayedPauseOverlayInstalled) {
     return;
   }
@@ -11,6 +13,8 @@
     style: null,
     dialog: null,
     badge: null,
+    badgeMessage: null,
+    badgeHideTimer: null,
   };
 
   chrome.runtime.onMessage.addListener((message) => {
@@ -46,7 +50,7 @@
   function createOverlayMarkup() {
     const fragment = document.createDocumentFragment();
     const dialog = document.createElement("dialog");
-    const badge = document.createElement("div");
+    const badge = document.createElement("button");
 
     dialog.className = "yt-pause-dialog";
     dialog.setAttribute("aria-labelledby", "yt-pause-title");
@@ -71,8 +75,12 @@
       </form>
     `;
     badge.className = "yt-pause-badge";
-    badge.setAttribute("role", "status");
-    badge.setAttribute("aria-live", "polite");
+    badge.type = "button";
+    badge.setAttribute("aria-label", "Cancel pause timer");
+    badge.innerHTML = `
+      <span class="yt-pause-badge-message"></span>
+      <span class="yt-pause-badge-dismiss" aria-hidden="true">Cancel pause</span>
+    `;
     badge.hidden = true;
 
     fragment.append(dialog, badge);
@@ -82,6 +90,7 @@
   function bindOverlayEvents() {
     state.dialog = state.host.querySelector(".yt-pause-dialog");
     state.badge = state.host.querySelector(".yt-pause-badge");
+    state.badgeMessage = state.host.querySelector(".yt-pause-badge-message");
 
     state.dialog
       .querySelector(".yt-pause-form")
@@ -89,6 +98,7 @@
     state.dialog
       .querySelector(".yt-pause-cancel")
       .addEventListener("click", () => state.dialog.close());
+    state.badge.addEventListener("click", () => state.timer?.cancel());
     state.dialog.addEventListener("keydown", stopKeyboardEvent);
     state.dialog.addEventListener("keyup", stopKeyboardEvent);
     state.dialog.addEventListener("keypress", stopKeyboardEvent);
@@ -154,37 +164,59 @@
       const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
       const minutes = Math.floor(remaining / 60);
       const seconds = String(remaining % 60).padStart(2, "0");
-      state.badge.textContent = `Pausing in ${minutes}:${seconds}`;
-      state.badge.hidden = false;
+      showBadge(`Pausing in ${minutes}:${seconds}`, true);
     };
     const interval = window.setInterval(updateBadge, 250);
     updateBadge();
 
     const timeout = window.setTimeout(() => {
       window.clearInterval(interval);
+      if (state.timer !== timer) {
+        return;
+      }
+
+      state.timer = null;
       const video = document.querySelector("video");
       video?.pause();
-      state.badge.textContent = video ? "Paused" : "No video found";
-
-      const removeBadge = window.setTimeout(() => {
-        state.badge.hidden = true;
-        state.timer = null;
-      }, 1500);
-
-      state.timer = {
-        cancel() {
-          window.clearTimeout(removeBadge);
-          state.badge.hidden = true;
-        },
-      };
+      showBadge(video ? "Paused" : "No video found", false);
+      window.requestAnimationFrame(dismissBadge);
     }, delaySeconds * 1000);
 
-    state.timer = {
+    const timer = {
       cancel() {
         window.clearInterval(interval);
         window.clearTimeout(timeout);
-        state.badge.hidden = true;
+        if (state.timer === timer) {
+          state.timer = null;
+        }
+        dismissBadge();
       },
     };
+    state.timer = timer;
+  }
+
+  function showBadge(message, canCancel) {
+    window.clearTimeout(state.badgeHideTimer);
+    state.badgeHideTimer = null;
+    state.badge.hidden = false;
+    state.badge.classList.remove("yt-pause-badge-exiting");
+    state.badge.disabled = !canCancel;
+    state.badge.setAttribute("aria-label", canCancel ? "Cancel pause timer" : message);
+    state.badgeMessage.textContent = message;
+  }
+
+  function dismissBadge() {
+    if (state.badge.hidden || state.badge.classList.contains("yt-pause-badge-exiting")) {
+      return;
+    }
+
+    state.badge.disabled = true;
+    state.badge.classList.add("yt-pause-badge-exiting");
+    window.clearTimeout(state.badgeHideTimer);
+    state.badgeHideTimer = window.setTimeout(() => {
+      state.badge.hidden = true;
+      state.badge.classList.remove("yt-pause-badge-exiting");
+      state.badgeHideTimer = null;
+    }, BADGE_EXIT_DURATION);
   }
 })();

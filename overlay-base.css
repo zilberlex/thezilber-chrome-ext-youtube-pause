@@ -85,9 +85,41 @@
   top: 8px;
   right: 8px;
   z-index: 2147483647;
+  display: grid;
   padding: 8px;
+  appearance: none;
   font-family: system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.2;
+  cursor: pointer;
+  transition: opacity 1000ms ease;
+}
+
+.yt-pause-badge:disabled {
+  cursor: default;
+}
+
+.yt-pause-badge-message,
+.yt-pause-badge-dismiss {
+  grid-area: 1 / 1;
+  transition: opacity 150ms ease;
+}
+
+.yt-pause-badge-dismiss {
+  opacity: 0;
+}
+
+.yt-pause-badge:not(:disabled):hover .yt-pause-badge-message,
+.yt-pause-badge:not(:disabled):focus-visible .yt-pause-badge-message {
+  opacity: 0;
+}
+
+.yt-pause-badge:not(:disabled):hover .yt-pause-badge-dismiss,
+.yt-pause-badge:not(:disabled):focus-visible .yt-pause-badge-dismiss {
+  opacity: 1;
+}
+
+.yt-pause-badge-exiting {
+  opacity: 0;
   pointer-events: none;
 }

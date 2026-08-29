@@ -72,7 +72,8 @@
 }
 
 .yt-pause-input:focus-visible,
-.yt-pause-dialog button:focus-visible {
+.yt-pause-dialog button:focus-visible,
+.yt-pause-badge:focus-visible {
   outline: 2px solid var(--yt-pause-focus);
   outline-offset: 2px;
 }
