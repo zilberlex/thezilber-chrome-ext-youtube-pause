@@ -20,6 +20,15 @@ Run the JavaScript syntax checks with:
 pnpm check
 ```
 
+Install Playwright's Chromium browser once, then run the visual regression test with:
+
+```sh
+pnpm exec playwright install chromium
+pnpm test:visual
+```
+
+After an intentional visual change, update the committed screenshot baseline with `pnpm test:visual:update`.
+
 Use the extension's **Options** page to customize the timer overlay CSS.
 
 ## Project files

@@ -1,92 +1,90 @@
 #yt-pause-root {
-  --cl-background: #2e3440cc;
-  --cl-button-background: rgb(15 25 35);
-  --cl-surface: #2e3440cc;
-  --cl-border: #4a5366cc;
-  --cl-primary-rgb: 2 182 242;
-  --cl-primary: rgb(var(--cl-primary-rgb));
-  --cl-primary-highlight: hsl(from var(--cl-primary) h s calc(l + 20));
-  --cl-text: #ffffffcc;
-  --cl-muted-text: #ffffffcc;
-
-  --radius-card: 5px 3px;
-  --radius-control: 5px 3px;
-  --radius-button: 5px 3px;
-  --radius-badge: 5px 3px;
-
-  --font-ui: "Adwaita Mono", "Iosevka Semibold Extended", "Inter", "Roboto", "IBM Plex Sans", monospace;
+  --yt-pause-surface: rgb(15 15 15 / 0.84);
+  --yt-pause-control: rgb(255 255 255 / 0.1);
+  --yt-pause-control-hover: rgb(255 255 255 / 0.2);
+  --yt-pause-border: rgb(255 255 255 / 0.14);
+  --yt-pause-text: #f1f1f1;
+  --yt-pause-muted-text: #aaaaaa;
+  --yt-pause-focus: #3ea6ff;
+  --yt-pause-red: #ff0000;
+  --yt-pause-red-hover: #cc0000;
+  --yt-pause-card-radius: 12px;
+  --yt-pause-control-radius: 4px;
+  --yt-pause-button-radius: 18px;
+  --yt-pause-badge-radius: 8px;
+  --yt-pause-font: Roboto, Arial, sans-serif;
+  color-scheme: dark;
 }
 
 .yt-pause-dialog {
-  border: 1px solid var(--cl-border);
-  border-radius: var(--radius-card);
-  background: var(--cl-surface);
-  color: var(--cl-text);
-  box-shadow: none;
-  font-family: var(--font-ui);
+  border: 1px solid var(--yt-pause-border);
+  border-radius: var(--yt-pause-card-radius);
+  background: var(--yt-pause-surface);
+  color: var(--yt-pause-text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(10px) saturate(110%);
+  font-family: var(--yt-pause-font);
   font-size: 14px;
-  font-weight: 600;
-  text-shadow: 0 2px 3px #000;
+  font-weight: 400;
+}
+
+.yt-pause-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
 }
 
 .yt-pause-label,
 .yt-pause-status {
-  color: var(--cl-text);
+  color: var(--yt-pause-muted-text);
 }
 
 .yt-pause-input,
 .yt-pause-dialog button {
-  border: 1px solid var(--cl-border);
-  background: var(--cl-button-background) !important;
-  color: var(--cl-text);
-  font-family: var(--font-ui);
-  font-weight: 600;
-  text-shadow: 0 2px 3px #000;
-  transition: border-color 200ms ease;
+  font-family: var(--yt-pause-font);
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .yt-pause-input {
-  border-radius: var(--radius-control);
-  opacity: 0.82;
-  transition: border-color 200ms ease, opacity 200ms ease;
+  border: 1px solid var(--yt-pause-border);
+  border-radius: var(--yt-pause-control-radius);
+  background: rgb(0 0 0 / 0.2);
+  color: var(--yt-pause-text);
 }
 
 .yt-pause-dialog button {
-  border-radius: var(--radius-button);
+  border: 0;
+  border-radius: var(--yt-pause-button-radius);
+  background: var(--yt-pause-control);
+  color: var(--yt-pause-text);
 }
 
-.yt-pause-input:hover,
-.yt-pause-input:focus-visible {
-  opacity: 1;
+.yt-pause-dialog button:hover {
+  background: var(--yt-pause-control-hover);
 }
 
-.yt-pause-input:hover,
+.yt-pause-dialog .yt-pause-start {
+  background: var(--yt-pause-red);
+  color: #ffffff;
+}
+
+.yt-pause-dialog .yt-pause-start:hover {
+  background: var(--yt-pause-red-hover);
+}
+
 .yt-pause-input:focus-visible,
-.yt-pause-dialog button:hover,
 .yt-pause-dialog button:focus-visible {
-  border-color: var(--cl-primary);
-  outline: 2px solid var(--cl-primary);
+  outline: 2px solid var(--yt-pause-focus);
   outline-offset: 2px;
-  animation: yt-pause-glow-text 0.5s ease-in-out infinite alternate;
 }
 
 .yt-pause-badge {
-  border: 1px solid var(--cl-border);
-  border-radius: var(--radius-badge);
-  background: var(--cl-background);
-  color: var(--cl-text);
-  font-family: var(--font-ui);
+  border: 1px solid var(--yt-pause-border);
+  border-radius: var(--yt-pause-badge-radius);
+  background: var(--yt-pause-surface);
+  color: var(--yt-pause-text);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+  backdrop-filter: blur(8px);
+  font-family: var(--yt-pause-font);
   font-size: 14px;
-  font-weight: 600;
-  text-shadow: 0 2px 3px #000;
-}
-
-@keyframes yt-pause-glow-text {
-  from {
-    color: var(--cl-primary);
-  }
-
-  to {
-    color: var(--cl-primary-highlight);
-  }
+  font-weight: 500;
 }

@@ -1,0 +1,75 @@
+const { readFile } = require('node:fs/promises');
+const path = require('node:path');
+const { expect, test } = require('@playwright/test');
+
+const projectRoot = path.resolve(__dirname, '..');
+
+test('renders a dark YouTube-style pause timer', async ({ page }) => {
+  const [baseCss, themeCss, overlayScript] = await Promise.all([
+    readFile(path.join(projectRoot, 'overlay-base.css'), 'utf8'),
+    readFile(path.join(projectRoot, 'overlay.css'), 'utf8'),
+    readFile(path.join(projectRoot, 'overlay.js'), 'utf8'),
+  ]);
+
+  await page.setContent(`
+    <!doctype html>
+    <html dark>
+      <body>
+        <header>YouTube</header>
+        <main>
+          <div class="video-placeholder"></div>
+          <h1>Example video</h1>
+        </main>
+        <style>
+          * { box-sizing: border-box; }
+          body { margin: 0; background: #0f0f0f; color: #f1f1f1; font: 16px Roboto, Arial, sans-serif; }
+          header { height: 56px; padding: 18px 24px; background: #0f0f0f; font-weight: 700; }
+          main { width: 960px; margin: 28px auto; }
+          .video-placeholder { height: 430px; background: linear-gradient(135deg, #252525, #101010); border-radius: 12px; }
+          h1 { margin-top: 16px; font-size: 20px; }
+        </style>
+      </body>
+    </html>
+  `);
+
+  await page.addScriptTag({
+    content: `
+      globalThis.__overlayMessageListeners = [];
+      globalThis.chrome = {
+        runtime: {
+          onMessage: {
+            addListener(listener) {
+              globalThis.__overlayMessageListeners.push(listener);
+            },
+          },
+        },
+        storage: {
+          local: {
+            set: async () => {},
+          },
+        },
+      };
+    `,
+  });
+  await page.addScriptTag({ content: overlayScript });
+  await page.evaluate((css) => {
+    for (const listener of globalThis.__overlayMessageListeners) {
+      listener({
+        type: 'open-timer',
+        delay: { minutes: 5, seconds: 0 },
+        css,
+      });
+    }
+  }, `${baseCss}\n${themeCss}`);
+
+  const dialog = page.getByRole('dialog');
+  const startButton = page.getByRole('button', { name: 'Start timer' });
+
+  await expect(dialog).toBeVisible();
+  await expect(startButton).toHaveCSS('background-color', 'rgb(255, 0, 0)');
+  await expect(dialog).toHaveCSS('background-color', 'rgba(15, 15, 15, 0.84)');
+  await expect(page).toHaveScreenshot('overlay-dark.png');
+
+  await startButton.hover();
+  await expect(startButton).toHaveCSS('background-color', 'rgb(204, 0, 0)');
+});

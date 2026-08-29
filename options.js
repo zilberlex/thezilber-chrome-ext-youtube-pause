@@ -1,6 +1,6 @@
 const THEME_KEY = 'overlayTheme';
 const THEME_VERSION_KEY = 'overlayThemeVersion';
-const THEME_VERSION = 6;
+const THEME_VERSION = 7;
 const form = document.querySelector('#styles-form');
 const textarea = document.querySelector('#styles');
 const restoreButton = document.querySelector('#restore');

@@ -10,3 +10,8 @@ pnpm-debug.log*
 Thumbs.db
 .idea/
 .vscode/
+
+# Playwright output
+blob-report/
+playwright-report/
+test-results/
