@@ -1,4 +1,4 @@
-# YouTube Delayed Pause
+# YouTube Pause Timer
 
 A Chrome extension that pauses the current YouTube video after a delay you choose.
 
@@ -30,6 +30,18 @@ pnpm test:visual
 After an intentional visual change, update the committed screenshot baseline with `pnpm test:visual:update`.
 
 Use the extension's **Options** page to customize the timer overlay CSS.
+
+## Package
+
+Create a Chrome Web Store upload ZIP with:
+
+```sh
+pnpm package
+```
+
+The command writes `dist/youtube-pause-timer-<version>.zip` with only the extension runtime files.
+
+See [PUBLISHING.md](PUBLISHING.md) for the Chrome Web Store submission checklist and dashboard copy.
 
 ## Project files
 

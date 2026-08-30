@@ -55,7 +55,7 @@
     dialog.className = "yt-pause-dialog";
     dialog.setAttribute("aria-labelledby", "yt-pause-title");
     dialog.innerHTML = `
-      <h1 class="yt-pause-title" id="yt-pause-title">Pause YouTube</h1>
+      <h1 class="yt-pause-title" id="yt-pause-title">YouTube Pause Timer</h1>
       <form class="yt-pause-form">
         <div class="yt-pause-fields">
           <label class="yt-pause-label">

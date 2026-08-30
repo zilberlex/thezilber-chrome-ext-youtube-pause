@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Delayed Pause",
+  "name": "YouTube Pause Timer",
   "version": "1.0.0",
   "description": "Pauses the current YouTube video after a chosen delay.",
   "icons": {
@@ -14,7 +14,13 @@
     "service_worker": "service-worker.js"
   },
   "action": {
-    "default_title": "Pause YouTube later"
+    "default_title": "YouTube Pause Timer",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
   },
   "commands": {
     "_execute_action": {

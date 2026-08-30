@@ -1,4 +1,5 @@
 node_modules/
+dist/
 
 # Package artifacts and logs
 *.crx

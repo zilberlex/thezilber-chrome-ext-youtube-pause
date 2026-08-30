@@ -1,14 +1,16 @@
 {
-  "name": "youtube-delayed-pause",
+  "name": "youtube-pause-timer",
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@10.27.0",
   "scripts": {
     "check": "node --check service-worker.js && node --check overlay.js && node --check options.js",
     "test:visual": "playwright test",
-    "test:visual:update": "playwright test --update-snapshots"
+    "test:visual:update": "playwright test --update-snapshots",
+    "package": "pnpm check && node scripts/package-extension.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1"
+    "@playwright/test": "^1.62.1",
+    "archiver": "^8.0.0"
   }
 }
