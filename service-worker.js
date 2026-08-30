@@ -1,5 +1,5 @@
 const DEFAULT_DELAY = { minutes: 5, seconds: 0 };
-const THEME_VERSION = 7;
+const THEME_VERSION = 8;
 
 chrome.action.onClicked.addListener(openTimerForActiveTab);
 

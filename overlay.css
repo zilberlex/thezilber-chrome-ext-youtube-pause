@@ -1,5 +1,6 @@
 #yt-pause-root {
   --yt-pause-surface: rgb(15 15 15 / 0.84);
+  --yt-pause-dialog-backdrop: rgb(0 0 0 / 0.5);
   --yt-pause-control: rgb(255 255 255 / 0.1);
   --yt-pause-control-hover: rgb(255 255 255 / 0.2);
   --yt-pause-border: rgb(255 255 255 / 0.14);
@@ -26,10 +27,6 @@
   font-family: var(--yt-pause-font);
   font-size: 14px;
   font-weight: 400;
-}
-
-.yt-pause-dialog::backdrop {
-  background: rgb(0 0 0 / 0.5);
 }
 
 .yt-pause-label,

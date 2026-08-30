@@ -18,6 +18,39 @@
   padding: 20px;
   font-family: system-ui, sans-serif;
   pointer-events: auto;
+  opacity: 0;
+  transition:
+    opacity 400ms ease,
+    overlay 400ms allow-discrete,
+    display 400ms allow-discrete;
+}
+
+.yt-pause-dialog[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .yt-pause-dialog[open] {
+    opacity: 0;
+  }
+}
+
+.yt-pause-dialog::backdrop {
+  background: transparent;
+  transition:
+    background-color 400ms ease,
+    overlay 400ms allow-discrete,
+    display 400ms allow-discrete;
+}
+
+.yt-pause-dialog[open]::backdrop {
+  background: var(--yt-pause-dialog-backdrop, rgb(0 0 0 / 0.5));
+}
+
+@starting-style {
+  .yt-pause-dialog[open]::backdrop {
+    background: transparent;
+  }
 }
 
 .yt-pause-title,

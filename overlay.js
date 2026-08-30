@@ -97,8 +97,13 @@
       .addEventListener("submit", startTimerFromForm);
     state.dialog
       .querySelector(".yt-pause-cancel")
-      .addEventListener("click", () => state.dialog.close());
+      .addEventListener("click", closeTimerDialog);
     state.badge.addEventListener("click", () => state.timer?.cancel());
+    state.dialog.addEventListener("click", closeDialogFromBackdrop);
+    state.dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeTimerDialog();
+    });
     state.dialog.addEventListener("keydown", stopKeyboardEvent);
     state.dialog.addEventListener("keyup", stopKeyboardEvent);
     state.dialog.addEventListener("keypress", stopKeyboardEvent);
@@ -107,8 +112,30 @@
   function stopKeyboardEvent(event) {
     event.stopPropagation();
 
-    if (event.key === 'Escape') {
+    if (event.key === "Escape") {
       event.preventDefault();
+      closeTimerDialog();
+    }
+  }
+
+  function closeDialogFromBackdrop(event) {
+    if (event.target !== state.dialog) {
+      return;
+    }
+
+    const { bottom, left, right, top } = state.dialog.getBoundingClientRect();
+    if (
+      event.clientX < left ||
+      event.clientX > right ||
+      event.clientY < top ||
+      event.clientY > bottom
+    ) {
+      closeTimerDialog();
+    }
+  }
+
+  function closeTimerDialog() {
+    if (state.dialog.open) {
       state.dialog.close();
     }
   }
@@ -129,7 +156,7 @@
     }
 
     await chrome.storage.local.set({ lastDelay: delay });
-    state.dialog.close();
+    closeTimerDialog();
     startTimer(delay.minutes * 60 + delay.seconds);
   }
 

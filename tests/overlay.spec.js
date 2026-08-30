@@ -4,6 +4,15 @@ const { expect, test } = require('@playwright/test');
 
 const projectRoot = path.resolve(__dirname, '..');
 
+async function expectDialogFadeOut(page, dialog, close = () => {}) {
+  await close();
+  await page.waitForTimeout(50);
+  const closingOpacity = await dialog.evaluate((element) => Number(getComputedStyle(element).opacity));
+  expect(closingOpacity).toBeGreaterThan(0);
+  expect(closingOpacity).toBeLessThan(1);
+  await expect(dialog).toBeHidden();
+}
+
 test('renders a dark YouTube-style pause timer', async ({ page }) => {
   const [baseCss, themeCss, overlayScript] = await Promise.all([
     readFile(path.join(projectRoot, 'overlay-base.css'), 'utf8'),
@@ -32,6 +41,7 @@ test('renders a dark YouTube-style pause timer', async ({ page }) => {
       </body>
     </html>
   `);
+  expect(await page.evaluate(() => CSS.supports('transition-behavior', 'allow-discrete'))).toBe(true);
 
   await page.addScriptTag({
     content: `
@@ -69,13 +79,82 @@ test('renders a dark YouTube-style pause timer', async ({ page }) => {
     }
   }, `${baseCss}\n${themeCss}`);
 
-  const dialog = page.getByRole('dialog');
+  const dialog = page.locator('.yt-pause-dialog');
   const startButton = page.getByRole('button', { name: 'Start timer' });
 
   await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveCSS('opacity', '1');
   await expect(startButton).toHaveCSS('background-color', 'rgb(255, 0, 0)');
   await expect(dialog).toHaveCSS('background-color', 'rgba(15, 15, 15, 0.84)');
   await expect(page).toHaveScreenshot('overlay-dark.png');
+
+  await expectDialogFadeOut(page, dialog, () => page.mouse.click(20, 700));
+  await page.evaluate((css) => {
+    for (const listener of globalThis.__overlayMessageListeners) {
+      listener({
+        type: 'open-timer',
+        delay: { minutes: 5, seconds: 0 },
+        css,
+      });
+    }
+  }, `${baseCss}\n${themeCss}`);
+  await expect(dialog).toBeVisible();
+  await page.waitForTimeout(50);
+  expect(await dialog.evaluate((element) => Number(getComputedStyle(element).opacity))).toBeLessThan(1);
+  await expect(dialog).toHaveCSS('opacity', '1');
+
+  await expectDialogFadeOut(page, dialog, () =>
+    page.getByRole('button', { name: 'Cancel', exact: true }).click(),
+  );
+  await page.evaluate((css) => {
+    for (const listener of globalThis.__overlayMessageListeners) {
+      listener({
+        type: 'open-timer',
+        delay: { minutes: 5, seconds: 0 },
+        css,
+      });
+    }
+  }, `${baseCss}\n${themeCss}`);
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveCSS('opacity', '1');
+
+  await expectDialogFadeOut(page, dialog, () => page.keyboard.press('Escape'));
+  await page.evaluate((css) => {
+    for (const listener of globalThis.__overlayMessageListeners) {
+      listener({
+        type: 'open-timer',
+        delay: { minutes: 5, seconds: 0 },
+        css,
+      });
+    }
+  }, `${baseCss}\n${themeCss}`);
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+
+  await page.evaluate((css) => {
+    for (const listener of globalThis.__overlayMessageListeners) {
+      listener({
+        type: 'open-timer',
+        delay: { minutes: 5, seconds: 0 },
+        css,
+      });
+    }
+  }, `${baseCss}\n${themeCss}`);
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveCSS('opacity', '1');
+  await expectDialogFadeOut(page, dialog, () => page.keyboard.press('Escape'));
+
+  await page.evaluate((css) => {
+    for (const listener of globalThis.__overlayMessageListeners) {
+      listener({
+        type: 'open-timer',
+        delay: { minutes: 5, seconds: 0 },
+        css,
+      });
+    }
+  }, `${baseCss}\n${themeCss}`);
+  await expect(dialog).toBeVisible();
 
   await startButton.hover();
   await expect(startButton).toHaveCSS('background-color', 'rgb(204, 0, 0)');
